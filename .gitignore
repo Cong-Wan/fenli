@@ -1,0 +1,5 @@
+.DS_Store
+/build/
+/ledgerCore/.build/
+/ledgerCore/.swiftpm/xcode/xcuserdata/
+xcuserdata/

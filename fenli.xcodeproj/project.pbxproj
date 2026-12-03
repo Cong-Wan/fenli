@@ -1,0 +1,502 @@
+// !$*UTF8*$!
+// author: wilbur
+// version: 1.2
+// description: 定义分厘应用的 Xcode 工程、构建目标和签名设置。
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000001 /* fenliApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* fenliApp.swift */; };
+		A1000002 /* appTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* appTabs.swift */; };
+		A1000003 /* appTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003 /* appTheme.swift */; };
+		A1000004 /* summaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000004 /* summaryCard.swift */; };
+		A1000005 /* categoryBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000005 /* categoryBadge.swift */; };
+		A1000006 /* colorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000006 /* colorHex.swift */; };
+		A1000007 /* ledgerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000007 /* ledgerRootView.swift */; };
+		A1000008 /* statisticsRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000008 /* statisticsRootView.swift */; };
+		A1000009 /* settingsRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000009 /* settingsRootView.swift */; };
+		A100000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000A /* Assets.xcassets */; };
+		A100000B /* ledgerStartupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000C /* ledgerStartupView.swift */; };
+		A100000D /* ledgerMonthQueryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000D /* ledgerMonthQueryView.swift */; };
+		A100000E /* entryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000E /* entryRow.swift */; };
+		A100000F /* entryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000F /* entryDetailView.swift */; };
+		A1000010 /* entryEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010 /* entryEditorView.swift */; };
+		A1000013 /* categoryManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013 /* categoryManagementView.swift */; };
+		A1000014 /* categoryEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000014 /* categoryEditorView.swift */; };
+		A1000015 /* categoryIconCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000015 /* categoryIconCatalog.swift */; };
+		A1000016 /* categoryPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000016 /* categoryPalette.swift */; };
+		A1000017 /* statisticsQueryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000017 /* statisticsQueryView.swift */; };
+		A1000018 /* statisticsCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000018 /* statisticsCharts.swift */; };
+		A1000019 /* scopedEntriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000019 /* scopedEntriesView.swift */; };
+		A100001A /* csvExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001A /* csvExport.swift */; };
+		B1000001 /* fenliUiFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000001 /* fenliUiFlowTests.swift */; };
+		D8665C4130C15A4B008956D9 /* LedgerCore in Frameworks */ = {isa = PBXBuildFile; productRef = A300000C /* LedgerCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B3000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5000001;
+			remoteInfo = fenli;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A2000001 /* fenliApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = fenliApp.swift; sourceTree = "<group>"; };
+		A2000002 /* appTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = appTabs.swift; sourceTree = "<group>"; };
+		A2000003 /* appTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = appTheme.swift; sourceTree = "<group>"; };
+		A2000004 /* summaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = summaryCard.swift; sourceTree = "<group>"; };
+		A2000005 /* categoryBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryBadge.swift; sourceTree = "<group>"; };
+		A2000006 /* colorHex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = colorHex.swift; sourceTree = "<group>"; };
+		A2000007 /* ledgerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ledgerRootView.swift; sourceTree = "<group>"; };
+		A2000008 /* statisticsRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = statisticsRootView.swift; sourceTree = "<group>"; };
+		A2000009 /* settingsRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = settingsRootView.swift; sourceTree = "<group>"; };
+		A200000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A200000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A200000C /* ledgerStartupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ledgerStartupView.swift; sourceTree = "<group>"; };
+		A200000D /* ledgerMonthQueryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ledgerMonthQueryView.swift; sourceTree = "<group>"; };
+		A200000E /* entryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryRow.swift; sourceTree = "<group>"; };
+		A200000F /* entryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryDetailView.swift; sourceTree = "<group>"; };
+		A2000010 /* entryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryEditorView.swift; sourceTree = "<group>"; };
+		A2000012 /* fenli.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fenli.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000013 /* categoryManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryManagementView.swift; sourceTree = "<group>"; };
+		A2000014 /* categoryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryEditorView.swift; sourceTree = "<group>"; };
+		A2000015 /* categoryIconCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryIconCatalog.swift; sourceTree = "<group>"; };
+		A2000016 /* categoryPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryPalette.swift; sourceTree = "<group>"; };
+		A2000017 /* statisticsQueryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = statisticsQueryView.swift; sourceTree = "<group>"; };
+		A2000018 /* statisticsCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = statisticsCharts.swift; sourceTree = "<group>"; };
+		A2000019 /* scopedEntriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = scopedEntriesView.swift; sourceTree = "<group>"; };
+		A200001A /* csvExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = csvExport.swift; sourceTree = "<group>"; };
+		B2000001 /* fenliUiFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = fenliUiFlowTests.swift; sourceTree = "<group>"; };
+		B2000002 /* fenliUiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fenliUiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A7000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8665C4130C15A4B008956D9 /* LedgerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A4000001 = {
+			isa = PBXGroup;
+			children = (
+				A4000002 /* fenli */,
+				B4000001 /* fenliUiTests */,
+				A400000B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4000002 /* fenli */ = {
+			isa = PBXGroup;
+			children = (
+				A4000003 /* app */,
+				A4000004 /* ledger */,
+				A4000005 /* statistics */,
+				A4000006 /* settings */,
+				A4000007 /* categories */,
+				A200000A /* Assets.xcassets */,
+				A200000B /* Info.plist */,
+			);
+			path = fenli;
+			sourceTree = "<group>";
+		};
+		A4000003 /* app */ = {
+			isa = PBXGroup;
+			children = (
+				A2000001 /* fenliApp.swift */,
+				A2000002 /* appTabs.swift */,
+				A2000003 /* appTheme.swift */,
+				A2000004 /* summaryCard.swift */,
+				A2000005 /* categoryBadge.swift */,
+				A2000006 /* colorHex.swift */,
+				A200000C /* ledgerStartupView.swift */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		A4000004 /* ledger */ = {
+			isa = PBXGroup;
+			children = (
+				A2000007 /* ledgerRootView.swift */,
+				A200000D /* ledgerMonthQueryView.swift */,
+				A200000E /* entryRow.swift */,
+				A200000F /* entryDetailView.swift */,
+				A2000010 /* entryEditorView.swift */,
+			);
+			path = ledger;
+			sourceTree = "<group>";
+		};
+		A4000005 /* statistics */ = {
+			isa = PBXGroup;
+			children = (
+				A2000008 /* statisticsRootView.swift */,
+				A2000017 /* statisticsQueryView.swift */,
+				A2000018 /* statisticsCharts.swift */,
+				A2000019 /* scopedEntriesView.swift */,
+			);
+			path = statistics;
+			sourceTree = "<group>";
+		};
+		A4000006 /* settings */ = {
+			isa = PBXGroup;
+			children = (
+				A2000009 /* settingsRootView.swift */,
+				A200001A /* csvExport.swift */,
+			);
+			path = settings;
+			sourceTree = "<group>";
+		};
+		A4000007 /* categories */ = {
+			isa = PBXGroup;
+			children = (
+				A2000013 /* categoryManagementView.swift */,
+				A2000014 /* categoryEditorView.swift */,
+				A2000015 /* categoryIconCatalog.swift */,
+				A2000016 /* categoryPalette.swift */,
+			);
+			path = categories;
+			sourceTree = "<group>";
+		};
+		A400000B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2000012 /* fenli.app */,
+				B2000002 /* fenliUiFlowTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B4000001 /* fenliUiTests */ = {
+			isa = PBXGroup;
+			children = (
+				B2000001 /* fenliUiFlowTests.swift */,
+			);
+			path = fenliUiTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A5000001 /* fenli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6000002 /* Build configuration list for PBXNativeTarget "fenli" */;
+			buildPhases = (
+				A7000002 /* Frameworks */,
+				A7000001 /* Sources */,
+				A7000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = fenli;
+			packageProductDependencies = (
+				A300000C /* LedgerCore */,
+			);
+			productName = fenli;
+			productReference = A2000012 /* fenli.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B5000001 /* fenliUiFlowTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6000001 /* Build configuration list for PBXNativeTarget "fenliUiFlowTests" */;
+			buildPhases = (
+				B7000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B3000002 /* PBXTargetDependency */,
+			);
+			name = fenliUiFlowTests;
+			productName = fenliUiFlowTests;
+			productReference = B2000002 /* fenliUiFlowTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A8000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					A5000001 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+					B5000001 = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = A5000001;
+					};
+				};
+			};
+			buildConfigurationList = A6000001 /* Build configuration list for PBXProject "fenli" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = A4000001;
+			packageReferences = (
+				A300000D /* XCLocalSwiftPackageReference "ledgerCore" */,
+			);
+			productRefGroup = A400000B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A5000001 /* fenli */,
+				B5000001 /* fenliUiFlowTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A7000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A7000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001 /* fenliApp.swift in Sources */,
+				A1000002 /* appTabs.swift in Sources */,
+				A1000003 /* appTheme.swift in Sources */,
+				A1000004 /* summaryCard.swift in Sources */,
+				A1000005 /* categoryBadge.swift in Sources */,
+				A1000006 /* colorHex.swift in Sources */,
+				A1000007 /* ledgerRootView.swift in Sources */,
+				A1000008 /* statisticsRootView.swift in Sources */,
+				A1000009 /* settingsRootView.swift in Sources */,
+				A100000B /* ledgerStartupView.swift in Sources */,
+				A100000D /* ledgerMonthQueryView.swift in Sources */,
+				A100000E /* entryRow.swift in Sources */,
+				A100000F /* entryDetailView.swift in Sources */,
+				A1000010 /* entryEditorView.swift in Sources */,
+				A1000013 /* categoryManagementView.swift in Sources */,
+				A1000014 /* categoryEditorView.swift in Sources */,
+				A1000015 /* categoryIconCatalog.swift in Sources */,
+				A1000016 /* categoryPalette.swift in Sources */,
+				A1000017 /* statisticsQueryView.swift in Sources */,
+				A1000018 /* statisticsCharts.swift in Sources */,
+				A1000019 /* scopedEntriesView.swift in Sources */,
+				A100001A /* csvExport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000001 /* fenliUiFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B3000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5000001 /* fenli */;
+			targetProxy = B3000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A9000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A9000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A9000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 88USX4WF2B;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = fenli/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A9000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 88USX4WF2B;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = fenli/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B9000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney.uiFlowTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = fenli;
+			};
+			name = Debug;
+		};
+		D8665C4230C15A4C008956D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				PRODUCT_NAME = fenliUiFlowTests;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A6000001 /* Build configuration list for PBXProject "fenli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9000001 /* Debug */,
+				A9000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6000002 /* Build configuration list for PBXNativeTarget "fenli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9000003 /* Debug */,
+				A9000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B6000001 /* Build configuration list for PBXNativeTarget "fenliUiFlowTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9000001 /* Debug */,
+				D8665C4230C15A4C008956D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A300000D /* XCLocalSwiftPackageReference "ledgerCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ledgerCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A300000C /* LedgerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LedgerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A8000001 /* Project object */;
+}

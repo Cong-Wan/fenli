@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<!--
+Author: wilbur
+Version: 1.0
+Description: 展示分厘记账应用的页面布局和交互原型。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Ledger - UI Prototype</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f0f2f7;color:#202638;
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+ max-width:1100px;margin:auto;padding:30px 20px;
+}
+.header{margin-bottom:22px}
+.header h1{font-size:27px;margin:0}
+.header p{color:#8b93a3;margin:6px 0}
+.layout{
+ display:grid;grid-template-columns:210px 1fr;
+ gap:30px;align-items:start;
+}
+.menu{
+ background:#fff;border:1px solid #e9ebf0;
+ border-radius:16px;padding:15px;position:sticky;top:20px;
+}
+.menu h3{font-size:12px;color:#9299a7;margin:8px}
+.menu button{
+ display:flex;width:100%;border:0;background:transparent;
+ padding:12px;border-radius:10px;text-align:left;
+ color:#687287;margin:3px 0;
+}
+.menu button.active{background:#edf2ff;color:#4779ed;font-weight:700}
+.menu button span{margin-right:10px}
+.device-wrap{display:flex;justify-content:center}
+.device{
+ width:393px;max-width:100%;height:820px;
+ background:#fff;border:8px solid #252a34;
+ border-radius:39px;overflow:hidden;
+ box-shadow:0 20px 60px #20263825;
+ position:relative;
+}
+.status{
+ height:32px;padding:8px 23px 0;
+ display:flex;justify-content:space-between;
+ font-size:11px;font-weight:700;background:white;
+}
+.screen{
+ height:calc(100% - 32px);
+ overflow-y:auto;display:none;
+ padding:14px 20px 90px;
+ background:#fafbfe;
+ scrollbar-width:none;
+}
+.screen.active{display:block}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:22px;
+}
+.topbar h2{font-size:22px;margin:0}
+.muted{color:#9199a9;font-size:12px}
+.iconbtn{
+ border:0;background:#f0f2f7;border-radius:50%;
+ width:36px;height:36px;font-size:17px;
+}
+.summary{
+ background:linear-gradient(135deg,#4779ed,#7395f5);
+ color:#fff;border-radius:19px;padding:20px;
+ margin-bottom:19px;
+}
+.summary small{opacity:.8}
+.summary strong{font-size:29px;display:block;margin:7px 0}
+.summary-row{display:flex;justify-content:space-between;
+ border-top:1px solid #ffffff40;padding-top:13px}
+.summary-row small{display:block;font-size:11px}
+.summary-row b{font-size:14px}
+.tabs{
+ display:flex;background:#f0f2f7;padding:4px;
+ border-radius:11px;gap:3px;
+}
+.tabs button{
+ flex:1;border:0;background:transparent;
+ padding:8px 3px;border-radius:8px;
+ color:#8991a1;font-size:12px;
+}
+.tabs button.selected{
+ background:#fff;color:#4779ed;
+ box-shadow:0 1px 4px #00000010;font-weight:700;
+}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:21px 0 10px;
+ font-size:14px;font-weight:700;
+}
+.transaction{
+ display:flex;align-items:center;
+ padding:12px 0;border-bottom:1px solid #edf0f4;
+ gap:11px;
+}
+.cat-icon{
+ width:42px;height:42px;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:20px;flex-shrink:0;
+}
+.transaction .info{flex:1;min-width:0}
+.transaction .info b{font-size:13px}
+.transaction .info small{
+ display:block;color:#9299a8;font-size:11px;margin-top:3px
+}
+.amount{font-size:14px;font-weight:700}
+.expense{color:#e46c73}
+.income{color:#21a77d}
+.bottomnav{
+ position:absolute;bottom:0;left:0;right:0;
+ height:67px;background:#fff;
+ border-top:1px solid #edf0f4;
+ display:flex;align-items:center;justify-content:space-around;
+ padding-bottom:4px;
+}
+.bottomnav button{
+ border:0;background:transparent;color:#969dac;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:4px;
+}
+.bottomnav button b{font-size:20px;font-weight:400}
+.bottomnav button.active{color:#4779ed}
+.fab{
+ position:absolute;bottom:80px;right:22px;
+ width:53px;height:53px;border-radius:50%;
+ background:#4779ed;color:white;border:0;
+ font-size:29px;box-shadow:0 5px 15px #4779ed55;
+}
+.type-switch{
+ display:flex;background:#f0f2f7;
+ border-radius:12px;padding:4px;margin-bottom:20px;
+}
+.type-switch button{
+ flex:1;border:0;background:transparent;
+ padding:10px;border-radius:9px;font-weight:600;
+ color:#8b93a3;
+}
+.type-switch .expense-on{background:#fff;color:#e46c73}
+.type-switch .income-on{background:#fff;color:#21a77d}
+.amount-box{text-align:center;padding:12px 0 24px}
+.amount-box small{color:#9299a8}
+.amount-box strong{display:block;font-size:43px;margin:4px}
+.category-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px 7px;
+}
+.category{
+ display:flex;flex-direction:column;align-items:center;
+ gap:5px;border:0;background:transparent;
+ color:#596377;font-size:11px;padding:5px 1px;
+}
+.category .cat-icon{width:49px;height:49px}
+.category.chosen .cat-icon{
+ outline:2px solid #4779ed;outline-offset:2px;
+}
+.field{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:14px 0;
+ border-bottom:1px solid #edf0f4;font-size:13px;
+}
+.field input{
+ border:0;text-align:right;outline:none;
+ width:60%;background:transparent;color:#333;
+}
+.save{
+ width:100%;border:0;background:#4779ed;
+ color:#fff;border-radius:13px;padding:14px;
+ font-weight:700;margin-top:20px;
+}
+.chart-card{
+ background:white;border:1px solid #edf0f4;
+ border-radius:16px;padding:15px;margin-top:14px;
+}
+.chart-card h3{font-size:13px;margin:0 0 13px}
+.bars{
+ height:125px;display:flex;align-items:end;
+ justify-content:space-around;gap:7px;
+ border-bottom:1px solid #e9edf3;padding-bottom:0;
+}
+.bar-item{
+ flex:1;height:100%;display:flex;
+ flex-direction:column;justify-content:end;
+ align-items:center;gap:6px;
+}
+.bar{
+ width:100%;max-width:24px;border-radius:6px 6px 0 0;
+ background:#7395f5;min-height:3px;
+}
+.bar-item small{font-size:9px;color:#9299a8}
+.donut{
+ width:145px;height:145px;border-radius:50%;
+ background:conic-gradient(
+ #4779ed 0 38%,#25b48b 38% 63%,
+ #f3b34c 63% 82%,#a68be9 82% 100%);
+ position:relative;margin:15px auto;
+}
+.donut:after{
+ content:"支出";position:absolute;inset:27px;
+ background:#fff;border-radius:50%;
+ display:grid;place-items:center;font-size:13px;
+ color:#8991a1;
+}
+.legend{display:flex;flex-direction:column;gap:10px}
+.legend-row{
+ display:flex;justify-content:space-between;
+ font-size:12px;align-items:center;
+}
+.dot{width:9px;height:9px;border-radius:3px;
+ display:inline-block;margin-right:7px}
+.settings-card{
+ background:#fff;border-radius:15px;
+ padding:0 15px;margin-bottom:14px;
+}
+.settings-row{
+ display:flex;align-items:center;
+ padding:15px 0;border-bottom:1px solid #f0f1f5;
+ gap:12px;font-size:13px;
+}
+.settings-row:last-child{border:0}
+.settings-row .right{margin-left:auto;color:#9299a8}
+.color-dot{
+ width:27px;height:27px;border-radius:50%;
+ border:2px solid transparent;
+}
+.color-dot.selected{outline:2px solid #4779ed;outline-offset:2px}
+.icon-picker{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+.icon-option{
+ border:1px solid #edf0f4;background:#fff;
+ border-radius:12px;height:48px;font-size:21px;
+}
+.icon-option.selected{border:2px solid #4779ed;background:#edf2ff}
+.preview{
+ display:flex;align-items:center;gap:13px;
+ background:white;padding:15px;border-radius:14px;
+ margin-bottom:18px;
+}
+.preview .cat-icon{width:52px;height:52px}
+.small-btn{
+ background:#edf2ff;color:#4779ed;border:0;
+ border-radius:8px;padding:8px 11px;font-size:12px;
+}
+.toast{
+ position:absolute;bottom:82px;left:50%;
+ transform:translateX(-50%);
+ background:#252a34;color:white;padding:9px 17px;
+ border-radius:20px;font-size:12px;display:none;
+ white-space:nowrap;z-index:5;
+}
+@media(max-width:650px){
+ .app{padding:15px 8px}
+ .header{padding:0 10px}
+ .layout{display:block}
+ .menu{
+  position:static;display:flex;overflow-x:auto;
+  gap:5px;margin-bottom:16px;padding:7px;
+ }
+ .menu h3{display:none}
+ .menu button{width:auto;white-space:nowrap;padding:9px}
+ .device{height:min(820px,calc(100dvh - 160px))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <h1>Personal Ledger</h1>
+ <p>个人记账 App · UI 交互原型 v1.0</p>
+</header>
+<div class="layout">
+ <nav class="menu">
+  <h3>界面预览</h3>
+  <button class="active" data-target="home">01 · 账单首页</button>
+  <button data-target="add">02 · 新增账单</button>
+  <button data-target="stats">03 · 统计分析</button>
+  <button data-target="settings">04 · 设置</button>
+  <button data-target="categories">05 · 类别管理</button>
+  <button data-target="editor">06 · 类别编辑</button>
+ </nav>
+
+ <div class="device-wrap">
+ <div class="device">
+  <div class="status">
+   <span>9:41</span><span>●●●  Wi-Fi  ▰</span>
+  </div>
+
+  <!-- 01 HOME -->
+  <div class="screen active" id="home">
+   <div class="topbar">
+    <div>
+     <div class="muted">个人账本</div>
+     <h2>12月账单</h2>
+    </div>
+    <button class="iconbtn">⌕</button>
+   </div>
+
+   <div class="summary">
+    <small>本月总支出</small>
+    <strong>¥ 5,680.00</strong>
+    <div class="summary-row">
+     <div><small>收入</small><b>¥ 8,500.00</b></div>
+     <div><small>支出</small><b>¥ 5,680.00</b></div>
+     <div><small>结余</small><b>¥ 2,820.00</b></div>
+    </div>
+   </div>
+
+   <div class="tabs">
+    <button class="selected" data-filter="all">全部</button>
+    <button data-filter="expense">支出</button>
+    <button data-filter="income">收入</button>
+   </div>
+
+   <div class="section-title">
+    <span>今天 · 12月3日</span><span class="muted">支出 ¥126.00</span>
+   </div>
+   <div class="transaction" data-kind="expense">
+    <div class="cat-icon" style="background:#fff0e6">🍜</div>
+    <div class="info"><b>餐饮</b><small>午餐 · 12:30</small></div>
+    <div class="amount expense">-¥68.00</div>
+   </div>
+   <div class="transaction" data-kind="expense">
+    <div class="cat-icon" style="background:#eaf1ff">🚕</div>
+    <div class="info"><b>交通</b><small>打车 · 10:15</small></div>
+    <div class="amount expense">-¥38.00</div>
+   </div>
+   <div class="transaction" data-kind="expense">
+    <div class="cat-icon" style="background:#f0eaff">☕</div>
+    <div class="info"><b>饮品</b><small>咖啡 · 09:20</small></div>
+    <div class="amount expense">-¥20.00</div>
+   </div>
+
+   <div class="section-title">
+    <span>昨天 · 12月2日</span><span class="muted">支出 ¥230.00</span>
+   </div>
+   <div class="transaction" data-kind="income">
+    <div class="cat-icon" style="background:#e6f7ef">💼</div>
+    <div class="info"><b>工资</b><small>收入 · 09:00</small></div>
+    <div class="amount income">+¥8,500.00</div>
+   </div>
+   <div class="transaction" data-kind="expense">
+    <div class="cat-icon" style="background:#fff4dd">🛍️</div>
+    <div class="info"><b>购物</b><small>日用品 · 18:20</small></div>
+    <div class="amount expense">-¥230.00</div>
+   </div>
+   <button class="fab" onclick="show('add')">+</button>
+   <div class="bottomnav">
+    <button class="active" onclick="show('home')"><b>▤</b>账单</button>
+    <button onclick="show('stats')"><b>▥</b>统计</button>
+    <button onclick="show('settings')"><b>⚙</b>设置</button>
+   </div>
+  </div>
+
+  <!-- 02 ADD -->
+  <div class="screen" id="add">
+   <div class="topbar">
+    <button class="iconbtn" onclick="show('home')">×</button>
+    <h2>记一笔</h2>
+    <span style="width:36px"></span>
+   </div>
+   <div class="type-switch">
+    <button id="expenseType" class="expense-on"
+     onclick="setType('expense')">支出</button>
+    <button id="incomeType"
+     onclick="setType('income')">收入</button>
+   </div>
+   <div class="amount-box">
+    <small>金额（CNY）</small>
+    <strong id="amountDisplay">¥ 0.00</strong>
+   </div>
+   <div class="section-title">选择类别</div>
+   <div class="category-grid" id="addCategories"></div>
+   <div class="field">
+    <span>日期</span><input type="date" id="dateInput">
+   </div>
+   <div class="field">
+    <span>备注</span><input placeholder="添加备注（选填）" id="noteInput">
+   </div>
+   <div class="section-title">金额快捷输入</div>
+   <div class="category-grid" style="grid-template-columns:repeat(3,1fr)">
+    <button class="small-btn" onclick="key('1')">1</button>
+    <button class="small-btn" onclick="key('2')">2</button>
+    <button class="small-btn" onclick="key('3')">3</button>
+    <button class="small-btn" onclick="key('4')">4</button>
+    <button class="small-btn" onclick="key('5')">5</button>
+    <button class="small-btn" onclick="key('6')">6</button>
+    <button class="small-btn" onclick="key('7')">7</button>
+    <button class="small-btn" onclick="key('8')">8</button>
+    <button class="small-btn" onclick="key('9')">9</button>
+    <button class="small-btn" onclick="key('.')">.</button>
+    <button class="small-btn" onclick="key('0')">0</button>
+    <button class="small-btn" onclick="key('del')">⌫</button>
+   </div>
+   <button class="save" onclick="saveDemo()">保存账单</button>
+  </div>
+
+  <!-- 03 STATS -->
+  <div class="screen" id="stats">
+   <div class="topbar">
+    <h2>统计分析</h2>
+    <button class="iconbtn">⌑</button>
+   </div>
+   <div class="tabs" id="periodTabs">
+    <button data-period="日">日</button>
+    <button data-period="周">周</button>
+    <button class="selected" data-period="月">月</button>
+    <button data-period="年">年</button>
+   </div>
+   <div class="section-title">
+    <button class="iconbtn" onclick="changePeriod(-1)">‹</button>
+    <b id="periodLabel">2026年12月</b>
+    <button class="iconbtn" onclick="changePeriod(1)">›</button>
+   </div>
+   <div class="type-switch">
+    <button class="expense-on" id="statsExpense"
+     onclick="statsType('expense')">支出</button>
+    <button id="statsIncome"
+     onclick="statsType('income')">收入</button>
+   </div>
+   <div class="summary">
+    <small id="statsCaption">本月支出总额</small>
+    <strong id="statsTotal">¥ 5,680.00</strong>
+    <div class="summary-row">
+     <div><small>收入</small><b>¥8,500</b></div>
+     <div><small>支出</small><b>¥5,680</b></div>
+     <div><small>结余</small><b>¥2,820</b></div>
+    </div>
+   </div>
+   <div class="chart-card">
+    <h3 id="trendTitle">每日支出趋势</h3>
+    <div class="bars" id="bars"></div>
+   </div>
+   <div class="chart-card">
+    <h3>支出类别分布</h3>
+    <div class="donut" id="donut"></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div class="bottomnav">
+    <button onclick="show('home')"><b>▤</b>账单</button>
+    <button class="active"><b>▥</b>统计</button>
+    <button onclick="show('settings')"><b>⚙</b>设置</button>
+   </div>
+  </div>
+
+  <!-- 04 SETTINGS -->
+  <div class="screen" id="settings">
+   <div class="topbar"><h2>设置</h2></div>
+   <div class="section-title">账本设置</div>
+   <div class="settings-card">
+    <div class="settings-row" onclick="show('categories')">
+     <span>🎨</span><b>类别管理</b><span class="right">›</span>
+    </div>
+    <div class="settings-row">
+     <span>💱</span><b>默认货币</b>
+     <span class="right">CNY　›</span>
+    </div>
+    <div class="settings-row">
+     <span>📅</span><b>每周开始日</b>
+     <span class="right">星期一　›</span>
+    </div>
+   </div>
+   <div class="section-title">数据管理</div>
+   <div class="settings-card">
+    <div class="settings-row" onclick="exportCSV()">
+     <span>📤</span><b>导出账单 CSV</b>
+     <span class="right">›</span>
+    </div>
+    <div class="settings-row" onclick="toast('备份功能将在后续版本提供')">
+     <span>💾</span><b>数据备份</b><span class="right">›</span>
+    </div>
+   </div>
+   <div class="section-title">外观</div>
+   <div class="settings-card">
+    <div class="settings-row">
+     <span>🌗</span><b>外观模式</b>
+     <span class="right">跟随系统　›</span>
+    </div>
+   </div>
+   <p class="muted" style="text-align:center;margin-top:35px">
+    Personal Ledger · Version 1.0
+   </p>
+   <div class="bottomnav">
+    <button onclick="show('home')"><b>▤</b>账单</button>
+    <button onclick="show('stats')"><b>▥</b>统计</button>
+    <button class="active"><b>⚙</b>设置</button>
+   </div>
+  </div>
+
+  <!-- 05 CATEGORIES -->
+  <div class="screen" id="categories">
+   <div class="topbar">
+    <button class="iconbtn" onclick="show('settings')">‹</button>
+    <h2>类别管理</h2>
+    <button class="iconbtn" onclick="show('editor')">＋</button>
+   </div>
+   <div class="tabs">
+    <button class="selected" onclick="categoryType('expense',this)">支出类别</button>
+    <button onclick="categoryType('income',this)">收入类别</button>
+   </div>
+   <div class="section-title">
+    <span>我的类别</span><span class="muted">长按可排序</span>
+   </div>
+   <div class="category-grid" id="manageCategories"></div>
+   <button class="save" onclick="show('editor')">＋ 添加新类别</button>
+  </div>
+
+  <!-- 06 EDIT CATEGORY -->
+  <div class="screen" id="editor">
+   <div class="topbar">
+    <button class="iconbtn" onclick="show('categories')">×</button>
+    <h2>编辑类别</h2>
+    <span style="width:36px"></span>
+   </div>
+   <div class="preview">
+    <div class="cat-icon" id="previewIcon" style="background:#fff0e6">🍜</div>
+    <div><b id="previewName">餐饮</b><div class="muted">类别预览</div></div>
+   </div>
+   <div class="section-title">类别名称</div>
+   <div class="field">
+    <input id="categoryName" value="餐饮"
+     style="width:100%;text-align:left" oninput="updatePreview()">
+   </div>
+   <div class="section-title">选择图标</div>
+   <div class="icon-picker" id="iconPicker"></div>
+   <div class="section-title">选择颜色</div>
+   <div style="display:flex;gap:14px;flex-wrap:wrap" id="colorPicker"></div>
+   <button class="save" onclick="saveCategory()">保存类别</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+ </div>
+ </div>
+</div>
+<script>
+const expenseCats=[
+ ['🍜','餐饮','#fff0e6'],['🚕','交通','#eaf1ff'],
+ ['🛍️','购物','#fff3dd'],['🏠','住房','#e9f4ec'],
+ ['☕','饮品','#f0eaff'],['🎮','娱乐','#fceafa'],
+ ['💊','医疗','#e4f5f5'],['📚','教育','#fff2df'],
+ ['✈️','旅行','#eaf1ff'],['🎁','礼物','#fff0e6'],
+ ['🧹','生活','#e8f4ed'],['📦','其他','#edf0f5']
+];
+const incomeCats=[
+ ['💼','工资','#e6f7ef'],['🎁','奖金','#fff3dd'],
+ ['↩️','退款','#eaf1ff'],['💵','礼金','#e6f7ef'],
+ ['🏦','利息','#f0eaff'],['✨','其他','#edf0f5']
+];
+let type='expense',amount='',selectedCat='餐饮';
+let iconSelected='🍜',colorSelected='#fff0e6';
+let manageType='expense';
+let currentPeriod='月',currentStatsType='expense',periodOffset=0;
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.menu button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.target===id);
+ });
+ if(id==='stats')renderStats();
+ if(id==='categories')renderManage();
+}
+document.querySelectorAll('.menu button').forEach(b=>{
+ b.onclick=()=>show(b.dataset.target);
+});
+document.querySelectorAll('.tabs button[data-filter]').forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll('.tabs button[data-filter]').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  document.querySelectorAll('#home .transaction').forEach(row=>{
+   row.style.display=b.dataset.filter==='all'||
+    row.dataset.kind===b.dataset.filter?'flex':'none';
+  });
+ };
+});
+function setType(t){
+ type=t;
+ document.getElementById('expenseType').className=t==='expense'?'expense-on':'';
+ document.getElementById('incomeType').className=t==='income'?'income-on':'';
+ selectedCat='';
+ renderAddCats();
+}
+function renderAddCats(){
+ const cats=type==='expense'?expenseCats:incomeCats;
+ document.getElementById('addCategories').innerHTML=cats.map(c=>`
+ <button class="category ${selectedCat===c[1]?'chosen':''}"
+ onclick="selectAddCat('${c[1]}')">
+ <span class="cat-icon" style="background:${c[2]}">${c[0]}</span>
+ ${c[1]}</button>`).join('');
+}
+function selectAddCat(n){selectedCat=n;renderAddCats()}
+function key(k){
+ if(k==='del')amount=amount.slice(0,-1);
+ else if(k==='.'&&amount.includes('.'))return;
+ else if(amount.includes('.')&&amount.split('.')[1].length>=2)return;
+ else amount+=k;
+ document.getElementById('amountDisplay').textContent='¥ '+(amount||'0');
+}
+function saveDemo(){
+ if(!amount||Number(amount)<=0){toast('请输入有效金额');return}
+ if(!selectedCat){toast('请选择账单类别');return}
+ toast('演示保存成功');
+ setTimeout(()=>show('home'),700);
+}
+function toast(s){
+ const t=document.getElementById('toast');
+ t.textContent=s;t.style.display='block';
+ setTimeout(()=>t.style.display='none',1800);
+}
+document.getElementById('dateInput').value=new Date().toISOString().slice(0,10);
+
+const samples={
+ '日':[12,30,18,42,20,35,15,60,25,45,32,10],
+ '周':[35,70,45,90,55,110,60],
+ '月':[20,45,35,80,55,65,40,90,70,45,110,75,55,95],
+ '年':[60,70,85,65,95,110,80,100,90,115,125,140]
+};
+function renderStats(){
+ const vals=samples[currentPeriod];
+ const labels=currentPeriod==='周'?['一','二','三','四','五','六','日']:
+ currentPeriod==='年'?Array.from({length:12},(_,i)=>(i+1)+'月'):
+ currentPeriod==='日'?['0','2','4','6','8','10','12','14','16','18','20','22']:
+ vals.map((_,i)=>(i+1)+'日');
+ document.getElementById('bars').innerHTML=vals.map((v,i)=>`
+ <div class="bar-item">
+ <div class="bar" style="height:${v/Math.max(...vals)*100}%"></div>
+ <small>${labels[i]}</small></div>`).join('');
+ const title={日:'每小时支出趋势',周:'每日支出趋势',月:'每日支出趋势',年:'每月支出趋势'};
+ document.getElementById('trendTitle').textContent=title[currentPeriod];
+ document.getElementById('periodLabel').textContent=
+ currentPeriod==='日'?'2026年12月3日':
+ currentPeriod==='周'?'2026年12月1日–7日':
+ currentPeriod==='月'?'2026年12月':'2026年';
+ const total={日:'186.00',周:'1,286.00',月:'5,680.00',年:'68,420.00'};
+ document.getElementById('statsTotal').textContent='¥ '+total[currentPeriod];
+ document.getElementById('statsCaption').textContent=
+ '本'+currentPeriod+'支出总额';
+ document.getElementById('legend').innerHTML=[
+ ['餐饮','38%','#4779ed'],['购物','25%','#25b48b'],
+ ['交通','19%','#f3b34c'],['其他','18%','#a68be9']
+ ].map(x=>`<div class="legend-row">
+ <span><i class="dot" style="background:${x[2]}"></i>${x[0]}</span>
+ <b>${x[1]}</b></div>`).join('');
+}
+document.querySelectorAll('[data-period]').forEach(b=>{
+ b.onclick=()=>{
+  currentPeriod=b.dataset.period;
+  document.querySelectorAll('[data-period]').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');periodOffset=0;renderStats();
+ };
+});
+function changePeriod(d){
+ periodOffset+=d;
+ document.getElementById('periodLabel').textContent=
+ '时间偏移 '+(periodOffset>0?'+':'')+periodOffset+' 个周期';
+}
+function statsType(t){
+ currentStatsType=t;
+ document.getElementById('statsExpense').className=t==='expense'?'expense-on':'';
+ document.getElementById('statsIncome').className=t==='income'?'income-on':'';
+ document.getElementById('statsCaption').textContent=t==='expense'?'支出总额':'收入总额';
+}
+function categoryType(t,b){
+ manageType=t;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));
+ b.classList.add('selected');renderManage();
+}
+function renderManage(){
+ const cats=manageType==='expense'?expenseCats:incomeCats;
+ document.getElementById('manageCategories').innerHTML=cats.map(c=>`
+ <button class="category" onclick="editCat('${c[0]}','${c[1]}','${c[2]}')">
+ <span class="cat-icon" style="background:${c[2]}">${c[0]}</span>
+ ${c[1]}</button>`).join('');
+}
+function editCat(icon,name,color){
+ iconSelected=icon;colorSelected=color;
+ document.getElementById('categoryName').value=name;
+ updatePreview();renderPickers();show('editor');
+}
+function updatePreview(){
+ document.getElementById('previewIcon').textContent=iconSelected;
+ document.getElementById('previewIcon').style.background=colorSelected;
+ document.getElementById('previewName').textContent=
+ document.getElementById('categoryName').value||'类别名称';
+}
+function renderPickers(){
+ const icons=['🍜','🍕','🍔','☕','🚕','🚗','🚌','✈️','🏠','🛍️',
+ '🎮','🎬','💊','📚','🎁','💼','💵','🏦','🎵','📦'];
+ document.getElementById('iconPicker').innerHTML=icons.map(i=>`
+ <button class="icon-option ${iconSelected===i?'selected':''}"
+ onclick="iconSelected='${i}';renderPickers();updatePreview()">${i}</button>`).join('');
+ const colors=['#fff0e6','#eaf1ff','#fff3dd','#e9f4ec',
+ '#f0eaff','#fceafa','#e4f5f5','#ffe7eb','#edf0f5','#dff4ed'];
+ document.getElementById('colorPicker').innerHTML=colors.map(c=>`
+ <button class="color-dot ${colorSelected===c?'selected':''}"
+ style="background:${c}" onclick="colorSelected='${c}';
+ renderPickers();updatePreview()"></button>`).join('');
+}
+function saveCategory(){
+ const name=document.getElementById('categoryName').value.trim();
+ if(!name){toast('请输入类别名称');return}
+ toast('类别设置已保存（演示）');
+ setTimeout(()=>show('categories'),700);
+}
+function exportCSV(){
+ const csv='日期,类型,金额,类别,备注\n2026-12-03,支出,68,餐饮,午餐\n';
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='personal-ledger-demo.csv';a.click();
+ URL.revokeObjectURL(url);
+}
+renderAddCats();
+renderStats();
+renderManage();
+renderPickers();
+</script>
+</body>
+</html>
