@@ -1,7 +1,7 @@
 /*
 Author: wilbur
-Version: 1.1
-Date: 2026-12-03
+Version: 1.2
+Date: 2026-12-17
 Description: 启动本地账本并向 SwiftUI 查询提供同一存储容器。
 */
 import SwiftUI
@@ -19,7 +19,6 @@ struct LedgerStartupView: View {
         if let store {
             AppTabs(store: store)
                 .modelContainer(store.container)
-                .preferredColorScheme(colorScheme(for: store.settings?.appearance))
         } else if let error {
             let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             startupErrorView(message: message)
@@ -27,14 +26,6 @@ struct LedgerStartupView: View {
             ProgressView("加载中…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .task { await launch() }
-        }
-    }
-
-    private func colorScheme(for appearance: LedgerAppearance?) -> ColorScheme? {
-        switch appearance {
-        case .light: .light
-        case .dark: .dark
-        default: nil
         }
     }
 

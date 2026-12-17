@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.1
-Date: 2026-12-03
-Description: 录入和编辑账单，支持金额算式、日期与独立类别选择。
+Version: 1.4
+Date: 2026-12-17
+Description: 录入和编辑账单，金额使用右侧带加减键的数字键盘，日期与独立类别选择。
 */
 import SwiftUI
 import SwiftData
@@ -137,7 +137,7 @@ struct EntryEditorView: View {
                 .disabled(!canSubmit)
             }
             ToolbarItemGroup(placement: .keyboard) {
-                if focusedField != nil {
+                if focusedField == .note {
                     Spacer()
                     Button("完成") { focusedField = nil }
                 }
@@ -234,15 +234,18 @@ struct EntryEditorView: View {
                 Text(expectedCurrency.symbol)
                     .font(.title2)
                     .foregroundStyle(.secondary)
-                TextField("金额", text: $amountText)
-                    .keyboardType(.decimalPad)
-                    .focused($focusedField, equals: .amount)
+                AmountField(text: $amountText,
+                            isFocused: focusedField == .amount,
+                            autoFocus: initialID == nil,
+                            onFocusChange: { isFocused in
+                                if isFocused {
+                                    focusedField = .amount
+                                } else if focusedField == .amount {
+                                    focusedField = nil
+                                }
+                            })
                     .accessibilityLabel("金额")
-                    .font(.title2.weight(.semibold))
-                    .monospacedDigit()
-                    .autocorrectionDisabled()
-                operatorButton("+", icon: "plus", label: "加")
-                operatorButton("−", icon: "minus", label: "减")
+                    .frame(height: 34)
             }
             if let calculatedAmount, amountText.contains(where: Money.isArithmeticOperator) {
                 Text(calculatedAmount > 0
@@ -266,25 +269,6 @@ struct EntryEditorView: View {
         }
         .padding(14)
         .background(.background, in: RoundedRectangle(cornerRadius: 16))
-    }
-
-    private func operatorButton(_ operation: String, icon: String, label: String) -> some View {
-        Button {
-            let text = amountText.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let last = text.last {
-                let operand = Money.isArithmeticOperator(last) ? String(text.dropLast()) : text
-                amountText = operand + operation
-            }
-            focusedField = .amount
-        } label: {
-            Image(systemName: icon)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(AppTheme.expense)
-                .frame(width: 46, height: 44)
-                .background(AppTheme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(label)
     }
 
     private var categoryGrid: some View {

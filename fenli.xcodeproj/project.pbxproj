@@ -25,6 +25,7 @@
 		A100000E /* entryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000E /* entryRow.swift */; };
 		A100000F /* entryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000F /* entryDetailView.swift */; };
 		A1000010 /* entryEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010 /* entryEditorView.swift */; };
+		A100001B /* amountKeypad.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001B /* amountKeypad.swift */; };
 		A1000013 /* categoryManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013 /* categoryManagementView.swift */; };
 		A1000014 /* categoryEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000014 /* categoryEditorView.swift */; };
 		A1000015 /* categoryIconCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000015 /* categoryIconCatalog.swift */; };
@@ -64,6 +65,7 @@
 		A200000E /* entryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryRow.swift; sourceTree = "<group>"; };
 		A200000F /* entryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryDetailView.swift; sourceTree = "<group>"; };
 		A2000010 /* entryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = entryEditorView.swift; sourceTree = "<group>"; };
+		A200001B /* amountKeypad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = amountKeypad.swift; sourceTree = "<group>"; };
 		A2000012 /* fenli.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fenli.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000013 /* categoryManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryManagementView.swift; sourceTree = "<group>"; };
 		A2000014 /* categoryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryEditorView.swift; sourceTree = "<group>"; };
@@ -134,6 +136,7 @@
 				A200000E /* entryRow.swift */,
 				A200000F /* entryDetailView.swift */,
 				A2000010 /* entryEditorView.swift */,
+				A200001B /* amountKeypad.swift */,
 			);
 			path = ledger;
 			sourceTree = "<group>";
@@ -297,6 +300,7 @@
 				A100000E /* entryRow.swift in Sources */,
 				A100000F /* entryDetailView.swift in Sources */,
 				A1000010 /* entryEditorView.swift in Sources */,
+				A100001B /* amountKeypad.swift in Sources */,
 				A1000013 /* categoryManagementView.swift in Sources */,
 				A1000014 /* categoryEditorView.swift in Sources */,
 				A1000015 /* categoryIconCatalog.swift in Sources */,
@@ -399,8 +403,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -423,8 +427,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -436,7 +440,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.saveMoney.uiFlowTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli.uiFlowTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = fenli;

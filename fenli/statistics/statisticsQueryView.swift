@@ -1,7 +1,7 @@
 /*
 Author: wilbur
-Version: 1.2
-Date: 2026-12-03
+Version: 1.3
+Date: 2026-12-17
 Description: 查询周期内的账单并生成统计汇总、趋势和类别排行。
 */
 import SwiftUI
@@ -140,6 +140,7 @@ struct StatisticsQueryView: View {
                     buckets: snap.buckets,
                     period: period,
                     type: type,
+                    currency: currency,
                     onBucketTap: onBucketTap)
             }
 

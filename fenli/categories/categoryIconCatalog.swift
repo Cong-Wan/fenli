@@ -1,7 +1,7 @@
 /*
 Author: wilbur
-Version: 1.2
-Date: 2026-12-03
+Version: 1.3
+Date: 2026-12-17
 Description: 提供可按关键词搜索的类别图标。
 */
 import SwiftUI
@@ -63,6 +63,8 @@ enum CategoryIconCatalog {
         .init(type: .symbol, value: "cup.and.saucer.fill", keywords: ["饮品", "咖啡"]),
         .init(type: .symbol, value: "bus.fill", keywords: ["公交", "巴士"]),
         .init(type: .symbol, value: "suitcase.fill", keywords: ["旅行", "行李"]),
+        .init(type: .symbol, value: "scissors", keywords: ["理发", "剪发", "剪刀"]),
+        .init(type: .symbol, value: "comb.fill", keywords: ["理发", "梳子", "头发"]),
     ]
 
     /// Emoji 目录（与 T02 播种图标一致 + 常用补充）。
@@ -91,6 +93,8 @@ enum CategoryIconCatalog {
         .init(type: .emoji, value: "🎬", keywords: ["娱乐", "电影"]),
         .init(type: .emoji, value: "🚬", keywords: ["烟", "香烟", "烟草"]),
         .init(type: .emoji, value: "🎵", keywords: ["娱乐", "音乐"]),
+        .init(type: .emoji, value: "💈", keywords: ["理发", "美发", "发廊"]),
+        .init(type: .emoji, value: "✂️", keywords: ["理发", "剪发", "剪刀"]),
     ]
 
     /// 全部目录项（搜索用）。
