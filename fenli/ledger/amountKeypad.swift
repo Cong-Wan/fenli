@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.0
-Date: 2026-12-17
-Description: 提供金额输入框与右侧带加减键的自定义数字键盘。
+Version: 1.1
+Date: 2026-12-22
+Description: 提供金额输入框与带加减键、触觉和视觉反馈的自定义数字键盘。
 */
 import SwiftUI
 import UIKit
@@ -156,6 +156,7 @@ final class AmountKeypadView: UIView {
     /// 每行的键与所占列数（0 键占两列）。
     private var rows: [[(key: Key, span: Int)]] = []
     private var buttons: [Key: UIButton] = [:]
+    private lazy var keyFeedback = UIImpactFeedbackGenerator(style: .light, view: self)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -274,14 +275,27 @@ final class AmountKeypadView: UIView {
         }
         let button = UIButton(configuration: config)
         button.accessibilityLabel = accessibilityLabel
+        button.configurationUpdateHandler = { [config] button in
+            var updatedConfig = config
+            if button.isHighlighted {
+                updatedConfig.background.backgroundColor = .systemGray3
+                updatedConfig.background.backgroundColorTransformer = nil
+                updatedConfig.baseForegroundColor = .label
+            }
+            button.configuration = updatedConfig
+        }
+        button.addAction(UIAction { [weak self] _ in
+            self?.keyFeedback.prepare()
+        }, for: .touchDown)
         button.addAction(UIAction { [weak self] _ in
             guard let self else { return }
+            self.keyFeedback.impactOccurred()
             switch key {
             case .insert(let token): self.onInsert?(token)
             case .delete: self.onDelete?()
             case .done: self.onDone?()
             }
-        }, for: .touchUpInside)
+        }, for: .primaryActionTriggered)
         return button
     }
 }

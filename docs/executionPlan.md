@@ -1,6 +1,8 @@
 # fenli MVP 执行计划
 
-版本 1.0 · 实施基线
+版本 1.1 · 实施基线与验证约定
+
+当前开发与验证遵循 [项目指令](../AGENTS.md) 中的真机 SDK 和测试要求。
 
 ## 交付顺序与公共约定
 
@@ -60,7 +62,7 @@ xcodebuild -project fenli.xcodeproj -scheme fenli -configuration Debug \
   -derivedDataPath "$fenliSimBuild" CODE_SIGNING_ALLOWED=NO build &&
 xcrun simctl install "$fenliSimUdid" \
   "$fenliSimBuild/Build/Products/Debug-iphonesimulator/fenli.app" &&
-xcrun simctl launch "$fenliSimUdid" com.wilbur.saveMoney
+xcrun simctl launch "$fenliSimUdid" com.wilbur.fenli
 ```
 
 **26.x 模拟器兼容冒烟。** 支持的 26.x 运行时可临时使用以下命令。选择该运行时的独立 UDID 和构建目录，结果记入兼容回执。
@@ -75,12 +77,12 @@ xcodebuild -project fenli.xcodeproj -scheme fenli -configuration Debug \
   IPHONEOS_DEPLOYMENT_TARGET=26.0 build &&
 xcrun simctl install "$fenliCompatUdid" \
   "$fenliCompatBuild/Build/Products/Debug-iphonesimulator/fenli.app" &&
-xcrun simctl launch "$fenliCompatUdid" com.wilbur.saveMoney
+xcrun simctl launch "$fenliCompatUdid" com.wilbur.fenli
 ```
 
 ## T01 工程和 App 外壳
 
-- **入口与文件。** 建立 `fenli.xcodeproj`、共享 `fenli` Scheme 与 `fenli/app/fenliApp.swift`。生成 Info.plist，产品名 `fenli`，中文显示名，版本 1.0，部署目标 27.0，iPhone target，本地调试 Bundle ID `com.wilbur.saveMoney`。按原型配置 AppIcon，加入相应 target。
+- **入口与文件。** 建立 `fenli.xcodeproj`、共享 `fenli` Scheme 与 `fenli/app/fenliApp.swift`。生成 Info.plist，产品名 `fenli`，中文显示名，版本 1.0，部署目标 27.0，iPhone target，本地调试 Bundle ID `com.wilbur.fenli`。按原型配置 AppIcon，加入相应 target。
 - **接口。** `fenli/app/appTabs.swift` 在三个独立 `NavigationStack` 中挂载 `fenli/ledger/ledgerRootView.swift` 的 `LedgerRootView`、`fenli/statistics/statisticsRootView.swift` 的 `StatisticsRootView`、`fenli/settings/settingsRootView.swift` 的 `SettingsRootView`。`appTheme.swift`、`summaryCard.swift`、`categoryBadge.swift` 提供共享主题、卡片和类别视觉入口。`ledgerCore/Package.swift` 采用 Swift tools 6.2、iOS 26.0、macOS 14.0。`ledgerCore/Sources/LedgerCore/` 定义最小公开符号，App 引用该符号验证链接。iOS 专用文件保护实现在适用条件编译中供 T02 使用。
 - **验证。** 运行环境采集、`xcodebuild -list -project fenli.xcodeproj`、共用 Host 测试和 26.x 设备平台兼容编译。`ledgerCore/Tests/LedgerCoreTests/packageSmokeTests.swift` 至少有一个实际运行并断言该公开符号的测试。在目标环境可用时复跑目标编译和可用模拟器的启动。
 - **交接。** 提供选中工具链、SDK、运行时与目的地输出，工程和共享 Scheme、三个根视图接入点，以及 Host 测试（含运行数）与设备平台兼容编译的两份实际结果。目标环境初查结果留给 T08 复跑。
