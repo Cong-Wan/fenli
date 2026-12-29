@@ -1,7 +1,7 @@
 // !$*UTF8*$!
 // author: wilbur
-// version: 1.4
-// description: 配置分厘的构建目标、签名与 1.5 版的构建号。
+// version: 1.5
+// description: 配置分厘的构建目标、签名、版本和类别图片导入模块。
 {
 	archiveVersion = 1;
 	classes = {
@@ -29,6 +29,7 @@
 		A1000013 /* categoryManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013 /* categoryManagementView.swift */; };
 		A1000014 /* categoryEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000014 /* categoryEditorView.swift */; };
 		A1000015 /* categoryIconCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000015 /* categoryIconCatalog.swift */; };
+		A100001C /* categoryIconImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001C /* categoryIconImage.swift */; };
 		A1000016 /* categoryPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000016 /* categoryPalette.swift */; };
 		A1000017 /* statisticsQueryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000017 /* statisticsQueryView.swift */; };
 		A1000018 /* statisticsCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000018 /* statisticsCharts.swift */; };
@@ -70,6 +71,7 @@
 		A2000013 /* categoryManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryManagementView.swift; sourceTree = "<group>"; };
 		A2000014 /* categoryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryEditorView.swift; sourceTree = "<group>"; };
 		A2000015 /* categoryIconCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryIconCatalog.swift; sourceTree = "<group>"; };
+		A200001C /* categoryIconImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryIconImage.swift; sourceTree = "<group>"; };
 		A2000016 /* categoryPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = categoryPalette.swift; sourceTree = "<group>"; };
 		A2000017 /* statisticsQueryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = statisticsQueryView.swift; sourceTree = "<group>"; };
 		A2000018 /* statisticsCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = statisticsCharts.swift; sourceTree = "<group>"; };
@@ -167,6 +169,7 @@
 				A2000013 /* categoryManagementView.swift */,
 				A2000014 /* categoryEditorView.swift */,
 				A2000015 /* categoryIconCatalog.swift */,
+				A200001C /* categoryIconImage.swift */,
 				A2000016 /* categoryPalette.swift */,
 			);
 			path = categories;
@@ -304,6 +307,7 @@
 				A1000013 /* categoryManagementView.swift in Sources */,
 				A1000014 /* categoryEditorView.swift in Sources */,
 				A1000015 /* categoryIconCatalog.swift in Sources */,
+				A100001C /* categoryIconImage.swift in Sources */,
 				A1000016 /* categoryPalette.swift in Sources */,
 				A1000017 /* statisticsQueryView.swift in Sources */,
 				A1000018 /* statisticsCharts.swift in Sources */,
@@ -391,7 +395,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 88USX4WF2B;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = fenli/Info.plist;
@@ -403,7 +407,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -415,7 +419,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 88USX4WF2B;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = fenli/Info.plist;
@@ -427,7 +431,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

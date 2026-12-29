@@ -1,21 +1,19 @@
 /*
 Author: wilbur
-Version: 1.1
-Date: 2026-12-03
-Description: 编辑类别名称、图标和颜色，并显示实时预览。
+Version: 1.2
+Date: 2026-12-29
+Description: 编辑类别名称和颜色，选择内置图标或从文件和照片导入图片并预览。
 */
-import SwiftUI
 import LedgerCore
+import PhotosUI
+import SwiftUI
 
-/// 类别编辑器：新增或编辑单个类别。
-///
-/// 提供名称输入、可搜索的 SF Symbols 与 Emoji 图标目录、命名色板、实时预览、
-/// 保存与取消。以值草稿（`CategoryDraft`）提交，成功后回传类别 UUID。
-///
-/// - 名称为空时禁用保存按钮。
-/// - 图标目录支持中文关键词和图标名搜索（CA-04）。
-/// - 色板为预设命名底色（CA-05），实时预览更新。
 struct CategoryEditorView: View {
+    private enum ImageSource: Equatable {
+        case file(URL)
+        case photo(PhotosPickerItem)
+    }
+
     let store: LedgerStore
     /// 原类别 UUID；`nil` 表示新增。
     let categoryID: UUID?
@@ -34,6 +32,11 @@ struct CategoryEditorView: View {
     @State private var isSubmitting = false
     @State private var errorMessage: String?
     @State private var searchQuery: String = ""
+    @State private var showingFiles = false
+    @State private var showingPhotos = false
+    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var imageSource: ImageSource?
+    @State private var imageError: String?
     /// 是否已回填编辑值。
     @State private var loaded = false
 
@@ -82,8 +85,13 @@ struct CategoryEditorView: View {
                 }
             }
 
-            // 图标搜索
             Section("选择图标") {
+                imageMenu
+                if let imageError {
+                    Text(imageError)
+                        .font(.footnote)
+                        .foregroundStyle(AppTheme.expense)
+                }
                 HStack {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(.secondary)
@@ -105,6 +113,7 @@ struct CategoryEditorView: View {
                               spacing: 8) {
                         ForEach(filteredIcons) { item in
                             Button {
+                                imageError = nil
                                 iconType = item.type
                                 iconValue = item.value
                             } label: {
@@ -122,6 +131,7 @@ struct CategoryEditorView: View {
                 }
                 .frame(height: 176)
             }
+            .disabled(imageSource != nil)
 
             // 颜色
             Section("选择颜色") {
@@ -167,6 +177,27 @@ struct CategoryEditorView: View {
                 .disabled(!canSubmit)
             }
         }
+        .fileImporter(isPresented: $showingFiles, allowedContentTypes: CategoryIconImage.fileTypes) { result in
+            switch result {
+            case .success(let url):
+                imageSource = .file(url)
+            case .failure(let error):
+                if (error as? CocoaError)?.code != .userCancelled {
+                    imageError = "无法打开文件，请重新选择。"
+                }
+            }
+        }
+        .photosPicker(
+            isPresented: $showingPhotos, selection: $selectedPhoto, matching: .images, preferredItemEncoding: .compatible
+        )
+        .onChange(of: selectedPhoto) {
+            guard let selectedPhoto else { return }
+            imageSource = .photo(selectedPhoto)
+            self.selectedPhoto = nil
+        }
+        .task(id: imageSource) {
+            if let imageSource { await importImage(from: imageSource) }
+        }
         .onAppear {
             loadIfNeeded()
         }
@@ -181,9 +212,8 @@ struct CategoryEditorView: View {
         return trimmed.isEmpty ? "类别名称" : trimmed
     }
 
-    /// 是否可提交（名称非空且未提交中）。
     private var canSubmit: Bool {
-        guard !isSubmitting else { return false }
+        guard !isSubmitting, imageSource == nil else { return false }
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         return !trimmed.isEmpty
     }
@@ -194,6 +224,31 @@ struct CategoryEditorView: View {
     }
 
     // MARK: 视图构建
+
+    private var imageMenu: some View {
+        Menu {
+            Button("从文件选择", systemImage: "folder") { showingFiles = true }
+            Button("从照片选择", systemImage: "photo.on.rectangle") { showingPhotos = true }
+        } label: {
+            HStack {
+                if imageSource != nil {
+                    ProgressView()
+                    Text("正在导入图片…")
+                } else {
+                    if iconType == .customImage {
+                        CategoryIcon(icon: iconValue, iconType: iconType, colorHex: colorHex, size: 32)
+                        Text("更换图片")
+                    } else {
+                        Label("导入图片", systemImage: "photo.badge.plus")
+                    }
+                    Spacer()
+                    Text("SVG、PNG、JPG")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
 
     private func iconCell(for item: CategoryIconItem) -> some View {
         CategoryIcon(icon: item.value, iconType: item.type, colorHex: colorHex, size: 38)
@@ -211,6 +266,29 @@ struct CategoryEditorView: View {
 
     // MARK: 数据
 
+    private func importImage(from source: ImageSource) async {
+        imageError = nil
+        defer { imageSource = nil }
+        do {
+            let image: CategoryIconImage
+            switch source {
+            case .file(let url):
+                image = try await CategoryIconImage.load(from: url)
+            case .photo(let item):
+                guard let photo = try await item.loadTransferable(type: CategoryIconImage.self) else {
+                    throw CategoryIconImage.ImportError.invalidImage
+                }
+                image = photo
+            }
+            try Task.checkCancellation()
+            iconType = .customImage
+            iconValue = image.value
+        } catch {
+            guard !Task.isCancelled, (error as? CocoaError)?.code != .userCancelled else { return }
+            imageError = (error as? CategoryIconImage.ImportError)?.errorDescription ?? "无法读取图片，请重新选择。"
+        }
+    }
+
     private func loadIfNeeded() {
         guard !loaded, let id = categoryID else { return }
         if let category = store.findCategory(id: id) {
@@ -223,7 +301,7 @@ struct CategoryEditorView: View {
     }
 
     private func submit() {
-        guard !isSubmitting else { return }
+        guard !isSubmitting, imageSource == nil else { return }
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
             errorMessage = "类别名称不能为空"

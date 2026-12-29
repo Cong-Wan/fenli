@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.1
-Date: 2026-12-03
-Description: 在类别选择、账单和统计中展示类别图标与名称。
+Version: 1.2
+Date: 2026-12-29
+Description: 在类别选择、账单和统计中展示内置图标、自定义图片与类别名称。
 */
 import SwiftUI
 import LedgerCore
@@ -43,6 +43,17 @@ struct CategoryIcon: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size * 0.78, height: size * 0.78)
+            case .customImage:
+                if let image = CategoryIconImage.image(for: icon) {
+                    Image(decorative: image, scale: 1)
+                        .renderingMode(.original)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size * 0.7, height: size * 0.7)
+                } else {
+                    Image(systemName: "photo")
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .frame(width: size, height: size)

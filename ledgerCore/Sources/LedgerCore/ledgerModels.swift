@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.1
-Date: 2026-12-03
-Description: 定义账单、类别、应用设置和 SwiftData V1 模式。
+Version: 1.2
+Date: 2026-12-29
+Description: 定义账单、含自定义图片的类别、应用设置和 SwiftData V1 模式。
 */
 import Foundation
 import SwiftData
@@ -26,6 +26,7 @@ public enum LedgerIconType: String, CaseIterable, Codable, Sendable {
     case symbol
     case emoji
     case asset
+    case customImage
 }
 
 /// 账本货币（MVP 固定三种，均两位精度）。
