@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.2
-Date: 2026-12-03
-Description: 提供新账本及已安装版本的默认类别。
+Version: 1.3
+Date: 2026-12-29
+Description: 定义默认收支类别和逐版补充的支出类别，包含瓶装饮用水。
 */
 import Foundation
 
@@ -32,6 +32,9 @@ let categoryPresetUpdates: [[DefaultCategoryPreset]] = [
     ],
     [
         .init(type: .expense, name: "烟", icon: "🚬", colorHex: "DFE9FF"),
+    ],
+    [
+        .init(type: .expense, name: "饮用水", iconType: .asset, icon: "bottledWater", colorHex: "EAF1FF")
     ],
 ]
 

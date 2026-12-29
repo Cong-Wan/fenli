@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.3
-Date: 2026-12-17
-Description: 提供可按关键词搜索的类别图标。
+Version: 1.4
+Date: 2026-12-29
+Description: 提供可按关键词搜索的类别图标，包括瓶装饮用水图标。
 */
 import SwiftUI
 import LedgerCore
@@ -98,7 +98,12 @@ enum CategoryIconCatalog {
     ]
 
     /// 全部目录项（搜索用）。
-    static let all: [CategoryIconItem] = [
-        .init(type: .asset, value: "samsClubLogo", keywords: ["山姆", "山姆会员商店", "Sam's Club"]),
-    ] + symbols + emojis
+    static let all: [CategoryIconItem] =
+        [
+            .init(type: .asset, value: "samsClubLogo", keywords: ["山姆", "山姆会员商店", "Sam's Club"]),
+            .init(
+                type: .asset, value: "bottledWater",
+                keywords: ["饮用水", "瓶装水", "矿泉水", "纯净水", "直饮水", "山泉水", "农夫山泉", "长白山"]
+            ),
+        ] + symbols + emojis
 }

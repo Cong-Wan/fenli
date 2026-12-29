@@ -1,8 +1,8 @@
 /*
 Author: wilbur
-Version: 1.0
-Date: 2026-12-03
-Description: 验证账本写入、类别关联、回滚和币种锁定。
+Version: 1.1
+Date: 2026-12-29
+Description: 验证默认收支类别、账单关联、排序、回滚和币种锁定。
 */
 import XCTest
 import Foundation
@@ -24,6 +24,7 @@ private enum TestStore {
 
 @MainActor
 final class ledgerStoreTests: XCTestCase {
+    private let expectedExpenseCount = 15
 
     private func expenseCat(_ store: LedgerStore, index: Int = 0) throws -> LedgerCategory {
         let all = try store.container.mainContext.fetch(FetchDescriptor<LedgerCategory>())
@@ -44,10 +45,10 @@ final class ledgerStoreTests: XCTestCase {
     func testDefaultCategoriesSeeded() throws {
         let store = try TestStore.make()
         let all = try store.container.mainContext.fetch(FetchDescriptor<LedgerCategory>())
-        XCTAssertEqual(all.count, 20)
+        XCTAssertEqual(all.count, defaultCategoryPresets.count)
         let expense = all.filter { $0.typeRaw == "expense" }.sorted { $0.sortOrder < $1.sortOrder }
         let income = all.filter { $0.typeRaw == "income" }.sorted { $0.sortOrder < $1.sortOrder }
-        XCTAssertEqual(expense.count, 14)
+        XCTAssertEqual(expense.count, expectedExpenseCount)
         XCTAssertEqual(income.count, 6)
         XCTAssertEqual(expense[0].name, "餐饮")
         XCTAssertEqual(expense[0].iconValue, "🍜")
@@ -213,7 +214,7 @@ final class ledgerStoreTests: XCTestCase {
         let all = try store.container.mainContext.fetch(FetchDescriptor<LedgerCategory>())
         let remaining = all.filter { $0.typeRaw == "expense" && !$0.isArchived }
             .sorted { $0.sortOrder < $1.sortOrder }
-        XCTAssertEqual(remaining.count, 13)
+        XCTAssertEqual(remaining.count, expectedExpenseCount - 1)
         for (index, c) in remaining.enumerated() {
             XCTAssertEqual(c.sortOrder, index)
         }
@@ -234,7 +235,7 @@ final class ledgerStoreTests: XCTestCase {
         let all = try store.container.mainContext.fetch(FetchDescriptor<LedgerCategory>())
         let active = all.filter { $0.typeRaw == "expense" && !$0.isArchived }
             .sorted { $0.sortOrder < $1.sortOrder }
-        XCTAssertEqual(active.count, 14)
+        XCTAssertEqual(active.count, expectedExpenseCount)
         // 强化断言：恢复项必须为原 UUID（T05 一致性），且在活动列表末尾。
         let restored = active.last
         XCTAssertEqual(restored?.id, cat.id)
@@ -263,8 +264,7 @@ final class ledgerStoreTests: XCTestCase {
         let all = try store.container.mainContext.fetch(FetchDescriptor<LedgerCategory>())
         let active = all.filter { $0.typeRaw == "expense" && !$0.isArchived }
             .sorted { $0.sortOrder < $1.sortOrder }
-        // first 已删除，active 应为 13 项，second 在末尾。
-        XCTAssertEqual(active.count, 13)
+        XCTAssertEqual(active.count, expectedExpenseCount - 1)
         XCTAssertEqual(active.last?.id, second.id)
         for (index, c) in active.enumerated() {
             XCTAssertEqual(c.sortOrder, index)

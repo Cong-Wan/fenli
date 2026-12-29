@@ -1,7 +1,7 @@
 // !$*UTF8*$!
 // author: wilbur
-// version: 1.3
-// description: 定义分厘应用的 Xcode 工程、构建目标、签名设置与发布版本。
+// version: 1.4
+// description: 配置分厘的构建目标、签名与 1.5 版的构建号。
 {
 	archiveVersion = 1;
 	classes = {
@@ -391,7 +391,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 88USX4WF2B;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = fenli/Info.plist;
@@ -403,7 +403,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -415,7 +415,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 88USX4WF2B;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = fenli/Info.plist;
@@ -427,7 +427,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wilbur.fenli;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
